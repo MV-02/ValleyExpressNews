@@ -1,0 +1,93 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image-link {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper-dim);
+}
+
+.card-image-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--ink);
+}
+
+.card:hover .card-image-link img {
+  transform: scale(1.03);
+}
+
+.card-body {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  font-size: 1.15rem;
+}
+
+.card-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+}
+
+.card-summary {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-meta .dot {
+  margin: 0 6px;
+}
+
+.card-large .card-title {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.card-small .card-title {
+  font-size: 1rem;
+}
+
+.card-small .card-body {
+  padding-top: 0;
+}
+
+.card-row {
+  flex-direction: row;
+  gap: 14px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px;
+}
+
+.card-row .card-image-link {
+  width: 120px;
+  flex-shrink: 0;
+  aspect-ratio: 4 / 3;
+}
