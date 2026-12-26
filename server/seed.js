@@ -100,24 +100,26 @@ const insertArticle = db.prepare(`
   VALUES (@title, @slug, @summary, @content, @category_id, @author, @image_url, @is_breaking, @is_featured)
 `);
 
-sampleArticles.forEach((a) => {
-  const cat = catRow.get(a.category);
-  insertArticle.run({
-    title: a.title,
-    slug: slugify(a.title, { lower: true, strict: true }),
-    summary: a.summary,
-    content: a.content,
-    category_id: cat.id,
-    author: a.author,
-    image_url: a.image_url,
-    is_breaking: a.is_breaking,
-    is_featured: a.is_featured
+if (!process.argv.includes("--no-sample-articles")) {
+  sampleArticles.forEach((a) => {
+    const cat = catRow.get(a.category);
+    insertArticle.run({
+      title: a.title,
+      slug: slugify(a.title, { lower: true, strict: true }),
+      summary: a.summary,
+      content: a.content,
+      category_id: cat.id,
+      author: a.author,
+      image_url: a.image_url,
+      is_breaking: a.is_breaking,
+      is_featured: a.is_featured
+    });
   });
-});
+}
 
 const insertAdmin = db.prepare("INSERT OR IGNORE INTO admins (username, password_hash) VALUES (?, ?)");
 const adminInfo = insertAdmin.run(adminUsername, bcrypt.hashSync(adminPassword, 10));
 
 console.log(adminInfo.changes
-  ? `Seed complete. Initial admin created: ${adminUsername}.`
-  : "Seed complete. Admin already exists; use password reset to change its password.");
+  ? `Seed complete. Initial admin created: ${adminUsername}${process.argv.includes("--no-sample-articles") ? "; no sample articles inserted" : ""}.`
+  : `Seed complete. Admin already exists; use the password-reset flow to change its password.${process.argv.includes("--no-sample-articles") ? " No sample articles inserted." : ""}`);

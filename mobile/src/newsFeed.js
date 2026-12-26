@@ -1,6 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 
-const RSS_URL = process.env.EXPO_PUBLIC_RSS_URL || "http://localhost:4000/api/rss.xml";
+const RSS_URL = process.env.EXPO_PUBLIC_RSS_URL || "https://valleyexpressnews.in/api/rss.xml";
 const parser = new XMLParser({ ignoreAttributes: false, parseTagValue: false });
 let cachedArticles = [];
 

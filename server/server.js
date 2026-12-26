@@ -1,6 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 import articlesRouter from "./routes/articles.js";
 import categoriesRouter from "./routes/categories.js";
 import authRouter from "./routes/auth.js";
@@ -10,6 +12,8 @@ import { mediaDirectory } from "./media.js";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientBuildDirectory = path.resolve(__dirname, "../client/dist");
 const allowedOrigins = (process.env.CORS_ORIGINS || (
   process.env.NODE_ENV === "production" ? "" : "http://localhost:5173"
 )).split(",").map((origin) => origin.trim()).filter(Boolean);
@@ -47,6 +51,13 @@ app.use("/api/categories", categoriesRouter);
 app.use("/api/auth", authRouter);
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
+app.use("/api", (req, res) => res.status(404).json({ error: "API route not found." }));
+app.use(express.static(clientBuildDirectory, { index: false }));
+app.get("*", (req, res, next) => {
+  res.sendFile(path.join(clientBuildDirectory, "index.html"), (error) => {
+    if (error) next(error);
+  });
+});
 
 app.listen(PORT, () => {
   console.log(`News API running on http://localhost:${PORT}`);

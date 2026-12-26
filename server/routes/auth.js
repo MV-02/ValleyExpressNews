@@ -18,7 +18,11 @@ if (!configuredJwtSecret) {
   console.warn("JWT_SECRET is unset; using a temporary development secret that changes on restart.");
 }
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
-const APP_URL = (process.env.APP_URL || "http://localhost:5173").replace(/\/+$/, "");
+const APP_URL = (
+  process.env.APP_URL ||
+  process.env.RENDER_EXTERNAL_URL ||
+  "http://localhost:5173"
+).replace(/\/+$/, "");
 const smtpPort = Number(process.env.SMTP_PORT || 587);
 const mailer = process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
   ? nodemailer.createTransport({

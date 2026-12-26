@@ -45,9 +45,12 @@ function formatPublishedDate(value) {
 }
 
 router.get("/", (req, res) => {
-  const siteOrigin = getPublicUrl(process.env.APP_URL, "http://localhost:5173");
+  const siteOrigin = getPublicUrl(
+    process.env.APP_URL || process.env.RENDER_EXTERNAL_URL,
+    "http://localhost:5173"
+  );
   const apiOrigin = getPublicUrl(
-    process.env.PUBLIC_API_URL,
+    process.env.PUBLIC_API_URL || process.env.RENDER_EXTERNAL_URL,
     `http://localhost:${process.env.PORT || 4000}`
   );
   const articles = db.prepare(`
