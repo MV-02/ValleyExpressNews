@@ -118,8 +118,8 @@ Apple and Google.
 ## Accounts and permissions
 
 - **Readers:** Browse articles, categories, and search without signing in.
-- **RSS:** The public feed is available at `/api/rss.xml` (for example,
-  `https://your-api-host/api/rss.xml`). It includes the latest 50 public,
+- **RSS:** The public feed is available at
+  `https://valleyexpressnews.in/api/rss.xml`. It includes the latest 50 public,
   unexpired stories, with content, category, author, and media metadata. It is
   used by the mobile app and can also be added to external RSS readers.
 - **Journalists:** Apply at `/journalist/apply`. Their account stays pending
@@ -184,10 +184,10 @@ Configure these values in the hosting provider's environment settings:
 | `TRUST_PROXY_HOPS` | Number of trusted reverse-proxy hops; default `0` |
 
 The API refuses to start in production without `JWT_SECRET`. Do not reuse the
-example values or commit credentials. When deploying the frontend separately,
-create `client/.env` with `VITE_API_BASE_URL=https://your-api-host/api` before
-building; keep `/api` when a same-origin reverse proxy forwards API requests.
-Add the frontend origin to `CORS_ORIGINS`. Configure `TRUST_PROXY_HOPS` only for
+example values or commit credentials. For the single-origin Render deployment,
+leave `VITE_API_BASE_URL=/api`. If hosting the frontend separately, set this
+variable to the API's actual HTTPS `/api` endpoint before building. Add the
+frontend origin to `CORS_ORIGINS`. Configure `TRUST_PROXY_HOPS` only for
 the actual proxy topology so IP-based request limits use the right client IP.
 Generate a signing secret with
 `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.

@@ -9,7 +9,7 @@ export default function Footer({ categories }) {
         <div>
           <div className="footer-title">Valley Express News</div>
           <p className="footer-desc">
-            Locally owned, locally reported. Tips: <a href="mailto:newsroom@valleyexpressnews.example">newsroom@valleyexpressnews.example</a>
+            Locally owned, locally reported.
           </p>
         </div>
         <div>
