@@ -138,7 +138,7 @@ export default function NewsListScreen() {
         <View style={styles.brandMark}><Text style={styles.brandMarkText}>V</Text></View>
         <View style={styles.brandCopy}>
           <Text style={styles.brand}>Valley Express</Text>
-          <Text style={styles.edition}>THE NEWS, IN BRIEF</Text>
+          <Text style={styles.edition}>THE DAWN OF TRUTH</Text>
         </View>
         <Pressable onPress={refreshFeed} accessibilityRole="button" disabled={refreshing} style={styles.refreshButton}>
           <Text style={styles.refresh}>{refreshing ? "UPDATING" : "REFRESH"}</Text>

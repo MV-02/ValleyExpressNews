@@ -24,7 +24,7 @@ export default function Header({ categories }) {
         <Link to="/" className="masthead-title">
           Valley Express News
         </Link>
-        <p className="masthead-tag">Independent local news, since the presses started rolling.</p>
+        <p className="masthead-tag">The Dawn of Truth</p>
       </div>
       <nav className="masthead-nav">
         <div className="container nav-row">

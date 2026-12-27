@@ -84,7 +84,7 @@ export default function ArticleScreen() {
     <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
       <View style={styles.header}>
         <Text style={styles.brand}>VALLEY EXPRESS NEWS</Text>
-        <Text style={styles.edition}>LOCAL NEWS · LATEST STORIES</Text>
+        <Text style={styles.edition}>THE DAWN OF TRUTH</Text>
       </View>
       {loading ? (
         <View style={styles.centered}>
